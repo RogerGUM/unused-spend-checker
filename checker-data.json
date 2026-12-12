@@ -1,0 +1,2352 @@
+{
+ "meta": {
+  "title": "HubSpot Unused Spend Checker",
+  "checked": "2026-12-09",
+  "booking_url": "https://meetings-na2.hubspot.com/rcunningham",
+  "cta_title": "Want help putting this to work?",
+  "cta_line": "Roger Cunningham at Ginger Up, a HubSpot Solutions Partner, sets up the features you already pay for so your team actually uses them. Bring these results to a short call and you'll leave knowing what to switch on first.",
+  "footnote": "Dollar figures are estimates at HubSpot's full list price on annual billing, checked December 9, 2026. We don't know what discount or deal you got, so your real numbers may be lower.",
+  "price_note": "These are estimates at HubSpot's full list price. We don't know what discount or deal you got, so your real numbers may be lower.",
+  "method": [
+   "Each tier costs more than the tier below it. That extra is what you pay for the features the tier adds. The checker splits it across the main features of that tier, weighted by how big a reason each one is to buy the tier, and counts the share for every feature you don't use.",
+   "Starter Hubs share one cost. It is what you pay per Starter seat (you pick it; list is $20) times your seats. Sales, Service and Revenue Hub tiers use your seat counts. Marketing, Content and Data Hub use their base price, so extra seats are left out, and the value of the extra marketing contacts a higher Marketing tier includes is taken out first. Both keep the figure on the low side.",
+   "Idle seats are priced at your cheapest seat type and taken out of the seat count the features are figured on, so nothing counts twice. Marketing contacts count only if you pay for more than your plan includes, and only in the blocks HubSpot bills by. Seats and contacts are listed apart from features and left out of the score.",
+   "Not sure answers are left out of the dollars and the score and listed under Worth checking. The score is the share of the dollars it could judge that go to features you use."
+  ],
+  "weights_note": "Feature weights are Ginger Up's judgment of how big a reason each feature is to buy its tier. They split each tier's extra cost; they are not HubSpot figures.",
+  "sources": [
+   {
+    "name": "Marketing Hub pricing",
+    "url": "https://www.hubspot.com/pricing/marketing",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Sales Hub pricing",
+    "url": "https://www.hubspot.com/pricing/sales",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Service Hub pricing",
+    "url": "https://www.hubspot.com/pricing/service",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Content Hub pricing",
+    "url": "https://www.hubspot.com/pricing/content",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Data Hub pricing (formerly Operations Hub)",
+    "url": "https://www.hubspot.com/pricing/data",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Revenue Hub pricing (formerly Commerce Hub)",
+    "url": "https://www.hubspot.com/pricing/revenue",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Marketing Hub Pro price calculator (contact packs, annual discount)",
+    "url": "https://www.hubspot.com/pricing/bundle?products=marketing-hub-professional_1",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Marketing Hub Starter price calculator",
+    "url": "https://www.hubspot.com/pricing/bundle?products=marketing-hub-starter_1",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Marketing Hub Enterprise price calculator",
+    "url": "https://www.hubspot.com/pricing/bundle?products=marketing-hub-enterprise_1",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "HubSpot Product and Services Catalog (seats, credits)",
+    "url": "https://legal.hubspot.com/hubspot-product-and-services-catalog",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Manage seats (seats reduce only at renewal)",
+    "url": "https://knowledge.hubspot.com/account-management/manage-seats",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Custom objects (Enterprise of any Hub)",
+    "url": "https://knowledge.hubspot.com/object-settings/create-custom-objects",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Standard sandboxes (Enterprise of any Hub)",
+    "url": "https://knowledge.hubspot.com/account-management/set-up-a-hubspot-standard-sandbox-account",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Permission sets (Enterprise)",
+    "url": "https://knowledge.hubspot.com/user-management/create-permission-sets",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Customer Platform pricing (bundle of all Hubs)",
+    "url": "https://www.hubspot.com/pricing/customer-platform",
+    "checked": "2026-12-09"
+   },
+   {
+    "name": "Customer agent (Pro and Enterprise, 50 credits per resolved conversation)",
+    "url": "https://knowledge.hubspot.com/customer-agent/set-up-the-customer-agent",
+    "checked": "2026-12-09"
+   }
+  ]
+ },
+ "starter": {
+  "seat_price": 20,
+  "price_question": "q_starter_price",
+  "price_values": {
+   "p7": 7,
+   "p10": 10,
+   "p15": 15,
+   "p20": 20,
+   "unsure": 20
+  },
+  "math": "Starter list price is $20 per seat per month. New customers can get $7 on an annual promo or $10 monthly. The customer picks what they pay; Not sure uses list.",
+  "source": "https://www.hubspot.com/pricing/sales"
+ },
+ "bundle": {
+  "name": "Customer Platform",
+  "blurb": "All Hubs in one bundle",
+  "included_seats": {
+   "sales": 1,
+   "service": 1,
+   "revenue": 1
+  },
+  "price_monthly": {
+   "pro": 1300,
+   "enterprise": 4700
+  },
+  "factor": {
+   "starter": 1,
+   "pro": 0.5815,
+   "enterprise": 0.6233
+  },
+  "math": "Customer Platform Pro is $1,300 a month annual against $2,235.50 for the six Pro Hubs bought one by one with 1 Sales, 1 Service and 1 Revenue seat, so each line is figured at 0.5815 of list. Enterprise is $4,700 against $7,540, so 0.6233. Seats bought beyond the bundle's 1 Sales, 1 Service and 1 Revenue seat count at full seat price. Starter is priced per seat like any Starter Hub.",
+  "source": "https://www.hubspot.com/pricing/customer-platform"
+ },
+ "core_seat": {
+  "pro": 45,
+  "enterprise": 75,
+  "math": "Extra Core seats on Pro cost $45 a month annual, Enterprise $75. Used to price idle seats when the account has Pro or Enterprise Marketing, Content or Data Hub alongside per-seat Hubs.",
+  "source": "https://www.hubspot.com/pricing/marketing"
+ },
+ "seat_labels": {
+  "core": "Paid Starter seats",
+  "sales": "Sales seats",
+  "service": "Service seats",
+  "revenue": "Revenue seats"
+ },
+ "seat_defaults": {
+  "core": 3,
+  "sales": 5,
+  "service": 3,
+  "revenue": 2
+ },
+ "hubs": {
+  "marketing": {
+   "name": "Marketing Hub",
+   "short": "Marketing",
+   "blurb": "Email, forms, ads, social, automation",
+   "tiers": {
+    "starter": {
+     "seat_price": 20,
+     "seat_key": "core",
+     "math": "$20 per seat, shared Starter pool"
+    },
+    "pro": {
+     "premium_monthly": 690,
+     "price_monthly": 800,
+     "included_seats": 3,
+     "math": "$800 a month (3 seats, 2,000 contacts) minus 3 Starter seats at $20 and minus $50 for the 1,000 more contacts Pro includes over Starter"
+    },
+    "enterprise": {
+     "premium_monthly": 2350,
+     "price_monthly": 3600,
+     "included_seats": 5,
+     "math": "$3,600 a month (10,000 contacts) minus $800 for Pro and minus $450 for the 8,000 more contacts Enterprise includes (two Pro packs of 5,000 at $225)"
+    }
+   }
+  },
+  "sales": {
+   "name": "Sales Hub",
+   "short": "Sales",
+   "blurb": "Pipelines, sequences, forecasting, calling",
+   "tiers": {
+    "starter": {
+     "seat_price": 20,
+     "seat_key": "core",
+     "math": "$20 per seat, shared Starter pool"
+    },
+    "pro": {
+     "premium_per_seat": 70,
+     "seat_price": 90,
+     "seat_key": "sales",
+     "math": "$90 Sales seat minus $20 Starter seat"
+    },
+    "enterprise": {
+     "premium_per_seat": 60,
+     "seat_price": 150,
+     "seat_key": "sales",
+     "math": "$150 Sales seat minus $90 Pro seat"
+    }
+   }
+  },
+  "service": {
+   "name": "Service Hub",
+   "short": "Service",
+   "blurb": "Tickets, help desk, knowledge base, surveys",
+   "tiers": {
+    "starter": {
+     "seat_price": 20,
+     "seat_key": "core",
+     "math": "$20 per seat, shared Starter pool"
+    },
+    "pro": {
+     "premium_per_seat": 70,
+     "seat_price": 90,
+     "seat_key": "service",
+     "math": "$90 Service seat minus $20 Starter seat"
+    },
+    "enterprise": {
+     "premium_per_seat": 60,
+     "seat_price": 150,
+     "seat_key": "service",
+     "math": "$150 Service seat minus $90 Pro seat"
+    }
+   }
+  },
+  "content": {
+   "name": "Content Hub",
+   "short": "Content",
+   "blurb": "Website pages, blog, landing pages",
+   "tiers": {
+    "starter": {
+     "seat_price": 20,
+     "seat_key": "core",
+     "math": "$20 per seat, shared Starter pool"
+    },
+    "pro": {
+     "premium_monthly": 390,
+     "price_monthly": 450,
+     "included_seats": 3,
+     "math": "$450 a month (3 seats) minus 3 Starter seats at $20"
+    },
+    "enterprise": {
+     "premium_monthly": 1050,
+     "price_monthly": 1500,
+     "included_seats": 5,
+     "math": "$1,500 a month minus $450 for Pro"
+    }
+   }
+  },
+  "data": {
+   "name": "Data Hub",
+   "short": "Data",
+   "blurb": "Formerly Operations Hub. Data sync and data quality",
+   "tiers": {
+    "starter": {
+     "seat_price": 20,
+     "seat_key": "core",
+     "math": "$20 per seat, shared Starter pool"
+    },
+    "pro": {
+     "premium_monthly": 700,
+     "price_monthly": 720,
+     "included_seats": 1,
+     "math": "$720 a month (1 seat) minus 1 Starter seat at $20"
+    },
+    "enterprise": {
+     "premium_monthly": 1280,
+     "price_monthly": 2000,
+     "included_seats": 1,
+     "math": "$2,000 a month minus $720 for Pro"
+    }
+   }
+  },
+  "revenue": {
+   "name": "Revenue Hub",
+   "short": "Revenue",
+   "blurb": "Formerly Commerce Hub. Quotes, e-signature and billing",
+   "tiers": {
+    "pro": {
+     "premium_per_seat": 85.5,
+     "seat_price": 85.5,
+     "seat_key": "revenue",
+     "math": "$85.50 Revenue seat (annual) minus $0 for the free tier"
+    },
+    "enterprise": {
+     "premium_per_seat": 54.5,
+     "seat_price": 140,
+     "seat_key": "revenue",
+     "math": "$140 Revenue seat minus $85.50 for Pro"
+    }
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "q_hubs",
+   "type": "hubs",
+   "section": "Your plan",
+   "text": "Which HubSpot Hubs are on your bill?",
+   "help": "Pick every one you pay for. On the Customer Platform bundle, pick that instead."
+  },
+  {
+   "id": "q_tiers",
+   "type": "tiers",
+   "section": "Your plan",
+   "text": "What tier is each one, and how many paid seats?",
+   "help": "Your tiers show under your account name, then Account and Billing. A rough seat count is fine."
+  },
+  {
+   "id": "q_starter_price",
+   "type": "single",
+   "section": "Your plan",
+   "text": "About what do you pay per Starter seat a month?",
+   "help": "New customers often get $7 or $10 a seat. Your invoice or Account and Billing shows it.",
+   "options": [
+    {
+     "v": "p7",
+     "label": "About $7"
+    },
+    {
+     "v": "p10",
+     "label": "About $10"
+    },
+    {
+     "v": "p15",
+     "label": "About $15"
+    },
+    {
+     "v": "p20",
+     "label": "About $20"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure (use the $20 list price)"
+    }
+   ],
+   "show_if": {
+    "hub_is": {
+     "marketing": "starter",
+     "sales": "starter",
+     "service": "starter",
+     "content": "starter",
+     "data": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_seats_idle",
+   "type": "single",
+   "section": "Seats",
+   "text": "How many people with a paid seat haven't logged in for a month or more?",
+   "help": "Settings, then Users and Teams, then Export all users gives a Last login date for each person.",
+   "options": [
+    {
+     "v": "none",
+     "label": "None"
+    },
+    {
+     "v": "one",
+     "label": "One"
+    },
+    {
+     "v": "two_three",
+     "label": "Two or three"
+    },
+    {
+     "v": "four_six",
+     "label": "Four to six"
+    },
+    {
+     "v": "seven_plus",
+     "label": "Seven or more"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ]
+  },
+  {
+   "id": "q_dash",
+   "type": "single",
+   "section": "Reporting",
+   "text": "Does someone open a dashboard your team built at least once a week?",
+   "help": "Not HubSpot's default dashboard. One with your own reports on it.",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "pro",
+     "sales": "pro",
+     "service": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_m_email",
+   "type": "single",
+   "section": "Marketing Hub",
+   "text": "Do you send marketing emails from HubSpot at least once a month?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_is": {
+     "marketing": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_m_simple",
+   "type": "single",
+   "section": "Marketing Hub",
+   "text": "Do your forms send an automatic follow-up email?",
+   "help": "For example, a thank-you or a download link right after someone fills out a form.",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_is": {
+     "marketing": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_m_ads",
+   "type": "single",
+   "section": "Marketing Hub",
+   "text": "Are your ad accounts (LinkedIn, Google or Meta) connected to HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_is": {
+     "marketing": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_m_auto",
+   "type": "single",
+   "section": "Marketing Hub",
+   "text": "Do you have marketing workflows running that send emails or update contacts on their own?",
+   "help": "Nurture emails, lifecycle stage updates, lead routing. Workflows that are switched on.",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_m_campaign",
+   "type": "single",
+   "section": "Marketing Hub",
+   "text": "Do you use HubSpot campaigns to see which pushes bring in contacts and deals?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_m_social",
+   "type": "single",
+   "section": "Marketing Hub",
+   "text": "Do you schedule or publish social posts from HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_score",
+   "type": "single",
+   "section": "Leads",
+   "text": "Do new leads get a score in HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "pro",
+     "sales": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_ab",
+   "type": "single",
+   "section": "Testing",
+   "text": "In the last six months, did you A/B test an email or page, or show different content to different visitors?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "pro",
+     "content": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_mc_over",
+   "type": "single",
+   "section": "Marketing contacts",
+   "text": "Do you pay for more marketing contacts than your plan includes?",
+   "help": "Marketing contacts are the ones you can send marketing email to. Starter includes 1,000, Pro 2,000 and Enterprise 10,000. Account and Billing, then Marketing Contacts shows your tier and how many you use.",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_mc_stale",
+   "type": "single",
+   "section": "Marketing contacts",
+   "text": "About how many of your marketing contacts haven't gotten an email from you in six months?",
+   "help": "In Contacts, filter marketing contacts by Last marketing email send date. Not sure is fine.",
+   "options": [
+    {
+     "v": "lt1k",
+     "label": "Under 1,000"
+    },
+    {
+     "v": "1k_5k",
+     "label": "1,000 to 5,000"
+    },
+    {
+     "v": "5k_20k",
+     "label": "5,000 to 20,000"
+    },
+    {
+     "v": "20k_50k",
+     "label": "20,000 to 50,000"
+    },
+    {
+     "v": "50k_plus",
+     "label": "More than 50,000"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "answer": {
+     "q": "q_mc_over",
+     "in": [
+      "yes"
+     ]
+    }
+   }
+  },
+  {
+   "id": "q_s_calls",
+   "type": "single",
+   "section": "Sales Hub",
+   "text": "Do reps book meetings with HubSpot meeting links or make calls from HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_is": {
+     "sales": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_s_auto",
+   "type": "single",
+   "section": "Sales Hub",
+   "text": "Do workflows run on your deals, like assigning owners, creating tasks or moving stages?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "sales": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_s_seq",
+   "type": "single",
+   "section": "Sales Hub",
+   "text": "Do reps use sequences, the automatic series of follow-up emails and tasks?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "sales": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_s_forecast",
+   "type": "single",
+   "section": "Sales Hub",
+   "text": "Do you run your sales forecast in HubSpot's forecast tool?",
+   "help": "Not a spreadsheet built from a HubSpot export.",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "sales": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_s_rec",
+   "type": "single",
+   "section": "Sales Hub",
+   "text": "Are sales calls recorded and transcribed in HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "sales": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_sv_tickets",
+   "type": "single",
+   "section": "Service Hub",
+   "text": "Do customer requests come into HubSpot as tickets?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_is": {
+     "service": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_sv_route",
+   "type": "single",
+   "section": "Service Hub",
+   "text": "Do new tickets get assigned to someone automatically?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "service": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_sv_sla",
+   "type": "single",
+   "section": "Service Hub",
+   "text": "Have you set response-time goals on tickets?",
+   "help": "In HubSpot these goals are called SLAs.",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "service": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_sv_kb",
+   "type": "single",
+   "section": "Service Hub",
+   "text": "Do customers use a help center, knowledge base or customer portal you run in HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "service": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_sv_survey",
+   "type": "single",
+   "section": "Service Hub",
+   "text": "Do you send customer surveys (satisfaction, or how likely they are to recommend you) from HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "service": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_sv_cs",
+   "type": "single",
+   "section": "Service Hub",
+   "text": "Does your team use health scores to spot customers who might leave?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "service": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_ai_agent",
+   "type": "single",
+   "section": "Service Hub",
+   "text": "Is HubSpot's customer agent answering customer questions for you?",
+   "help": "The AI agent on your chat, email or help center.",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "service": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_c_site",
+   "type": "single",
+   "section": "Content Hub",
+   "text": "Is your website, blog or landing pages built on HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_is": {
+     "content": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_c_scale",
+   "type": "single",
+   "section": "Content Hub",
+   "text": "Does your HubSpot site have more than 30 pages, more than one blog, or dynamic pages?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "content": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_c_members",
+   "type": "single",
+   "section": "Content Hub",
+   "text": "Do you put content behind a login for customers or members?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "content": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_d_sync",
+   "type": "single",
+   "section": "Data Hub",
+   "text": "Do you sync HubSpot with another app (like QuickBooks, NetSuite or Shopify) through HubSpot's data sync?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_is": {
+     "data": "starter"
+    }
+   }
+  },
+  {
+   "id": "q_d_quality",
+   "type": "single",
+   "section": "Data Hub",
+   "text": "Do workflows clean or format your data on their own, or do you run duplicate management?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "data": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_d_code",
+   "type": "single",
+   "section": "Data Hub",
+   "text": "Do any workflows run custom code or send webhooks to other systems?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "data": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_r_quotes",
+   "type": "single",
+   "section": "Revenue Hub",
+   "text": "Do you build quotes and collect e-signatures in HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "revenue": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_r_billing",
+   "type": "single",
+   "section": "Revenue Hub",
+   "text": "Do customers pay invoices or manage billing through HubSpot's billing portal?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "revenue": "pro"
+    }
+   }
+  },
+  {
+   "id": "q_m_attr",
+   "type": "single",
+   "section": "Enterprise",
+   "text": "Do you use multi-touch revenue attribution reports to see which channels drive revenue?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "enterprise"
+    }
+   }
+  },
+  {
+   "id": "q_c_multi",
+   "type": "single",
+   "section": "Enterprise",
+   "text": "Do you run more than one website domain from HubSpot?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "content": "enterprise"
+    }
+   }
+  },
+  {
+   "id": "q_d_wh",
+   "type": "single",
+   "section": "Enterprise",
+   "text": "Do you sync HubSpot data to Snowflake?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "data": "enterprise"
+    }
+   }
+  },
+  {
+   "id": "q_r_appr",
+   "type": "single",
+   "section": "Enterprise",
+   "text": "Do quotes go through approval rules, like a manager sign-off on big discounts?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "revenue": "enterprise"
+    }
+   }
+  },
+  {
+   "id": "q_ent_objects",
+   "type": "single",
+   "section": "Enterprise",
+   "text": "Do you use custom objects, record types of your own beyond contacts, companies and deals?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "enterprise",
+     "sales": "enterprise",
+     "service": "enterprise",
+     "content": "enterprise",
+     "data": "enterprise",
+     "revenue": "enterprise"
+    }
+   }
+  },
+  {
+   "id": "q_ent_sandbox",
+   "type": "single",
+   "section": "Enterprise",
+   "text": "Do you test changes in a HubSpot sandbox before they go live?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "enterprise",
+     "sales": "enterprise",
+     "service": "enterprise",
+     "data": "enterprise"
+    }
+   }
+  },
+  {
+   "id": "q_ent_perm",
+   "type": "single",
+   "section": "Enterprise",
+   "text": "Do you use permission sets or partitioning to control who sees what?",
+   "options": [
+    {
+     "v": "yes",
+     "label": "Yes"
+    },
+    {
+     "v": "no",
+     "label": "No"
+    },
+    {
+     "v": "unsure",
+     "label": "Not sure"
+    }
+   ],
+   "show_if": {
+    "hub_min": {
+     "marketing": "enterprise",
+     "sales": "enterprise",
+     "service": "enterprise",
+     "content": "enterprise"
+    }
+   }
+  }
+ ],
+ "features": [
+  {
+   "id": "m_s_email",
+   "hub": "marketing",
+   "tier": "starter",
+   "weight": 3,
+   "question": "q_m_email",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Email marketing without HubSpot branding",
+   "what": "Starter sends marketing email with your own branding and higher send limits.",
+   "first_step": "Pick one list and send a short monthly update from Marketing, then Email. Save it as a template so the next one takes 20 minutes.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "m_s_simple",
+   "hub": "marketing",
+   "tier": "starter",
+   "weight": 2,
+   "question": "q_m_simple",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Simple email automation",
+   "what": "Free forms can send one follow-up email. Starter lets each form run a follow-up with up to 10 automated actions.",
+   "first_step": "In Marketing, then Forms, edit your main form, open its automation options and create the follow-up workflow, so every new lead hears back right away.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "m_s_ads",
+   "hub": "marketing",
+   "tier": "starter",
+   "weight": 1,
+   "question": "q_m_ads",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Ad management",
+   "what": "Starter adds more connected ad accounts and audiences built from your contact lists and site visitors, so ad results tie to real leads.",
+   "first_step": "In Marketing, then Ads, connect your LinkedIn, Google or Meta ad account and build one audience from a contact list.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "s_s_auto",
+   "hub": "sales",
+   "tier": "starter",
+   "weight": 2,
+   "question": "q_s_auto",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Simple sales automation",
+   "what": "Starter includes simple sales automation, such as creating a task when a deal changes stage.",
+   "first_step": "In Settings, then Data Management, then Objects, then Deals, open the Pipelines tab, click Automate on your pipeline and add a create-task action to each stage.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "s_s_calls",
+   "hub": "sales",
+   "tier": "starter",
+   "weight": 2,
+   "question": "q_s_calls",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Meeting links and calling",
+   "what": "Starter removes HubSpot branding from meeting links and adds 500 calling minutes.",
+   "first_step": "Have each rep connect their calendar and share a HubSpot meeting link, and call from the contact record so calls log on their own.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "sv_s_tickets",
+   "hub": "service",
+   "tier": "starter",
+   "weight": 3,
+   "question": "q_sv_tickets",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Ticketing and shared inbox",
+   "what": "Starter turns customer emails and chats into tickets your team can track.",
+   "first_step": "Connect your support inbox to HubSpot so emails become tickets, then set up one simple ticket pipeline.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "c_s_site",
+   "hub": "content",
+   "tier": "starter",
+   "weight": 3,
+   "question": "q_c_site",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Website, blog and landing pages",
+   "what": "Starter hosts up to 30 site pages, 30 landing pages and a blog without HubSpot branding.",
+   "first_step": "Build your next campaign landing page in HubSpot so every form fill ties straight to a contact.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "d_s_sync",
+   "hub": "data",
+   "tier": "starter",
+   "weight": 3,
+   "question": "q_d_sync",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Data sync with custom field mapping",
+   "what": "Starter lets you map your own fields in HubSpot's two-way sync with apps like QuickBooks, NetSuite and Shopify.",
+   "first_step": "In the App Marketplace, connect the app you use most with HubSpot's data sync and map the fields you need.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "m_p_auto",
+   "hub": "marketing",
+   "tier": "pro",
+   "weight": 5,
+   "question": "q_m_auto",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Marketing automation (workflows)",
+   "what": "Marketing Pro runs up to 300 workflows that nurture, score and route leads on their own.",
+   "first_step": "In Automation, then Workflows, build one nurture. A new form fill gets three follow-up emails over two weeks.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "m_p_campaign",
+   "hub": "marketing",
+   "tier": "pro",
+   "weight": 3,
+   "question": "q_m_campaign",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Campaign management and reporting",
+   "what": "Pro ties emails, pages, ads and social into campaigns, with reporting on what each one brought in.",
+   "first_step": "In Marketing, then Campaigns, create one for your next push and add its emails, pages and ads so results show in one place.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "m_p_report",
+   "hub": "marketing",
+   "tier": "pro",
+   "weight": 3,
+   "question": "q_dash",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom reports and dashboards",
+   "what": "Pro lets you build your own reports and dashboards instead of living with the defaults.",
+   "first_step": "In Reporting, then Dashboards, start from a template and keep the three or four numbers you run the business on. Share it with the team for Monday mornings.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "m_p_score",
+   "hub": "marketing",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_score",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Lead scoring",
+   "what": "Pro scores leads by fit and engagement so sales calls the best ones first.",
+   "first_step": "Search for Lead scoring in HubSpot's top search bar, set a simple score from fit and engagement, and give sales a view sorted by score.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "m_p_ab",
+   "hub": "marketing",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_ab",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "A/B testing and smart content",
+   "what": "Pro tests emails and pages against each other and shows different content to different visitors.",
+   "first_step": "On your next marketing email, use the A/B test option to try two subject lines. HubSpot sends the winner to the rest.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "m_p_social",
+   "hub": "marketing",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_m_social",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Social media tools",
+   "what": "Pro connects up to 50 social accounts and schedules posts.",
+   "first_step": "In Settings, then Marketing, then Social, connect your company LinkedIn and Facebook pages. Then in Marketing, then Social, schedule a week of posts in one sitting.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "s_p_seq",
+   "hub": "sales",
+   "tier": "pro",
+   "weight": 4,
+   "question": "q_s_seq",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Sequences",
+   "what": "Sales Pro sends automatic follow-up emails and tasks, so no lead gets forgotten.",
+   "first_step": "Turn your best follow-up emails into a sequence in Sales, then Sequences, so reps enroll a contact in one click.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "s_p_auto",
+   "hub": "sales",
+   "tier": "pro",
+   "weight": 3,
+   "question": "q_s_auto",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Deal workflows",
+   "what": "Pro allows up to 300 fully custom workflows to assign deals, create tasks and keep stages clean.",
+   "first_step": "In Automation, then Workflows, build a deal workflow that assigns new deals and creates the next task when a stage changes.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "s_p_forecast",
+   "hub": "sales",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_s_forecast",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Forecasting",
+   "what": "Pro gives you a forecast built from your pipeline, with goals by rep.",
+   "first_step": "Open Sales, then Forecast, click Create goal to set each rep's quarterly goal, and review it in your weekly pipeline meeting.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "s_p_report",
+   "hub": "sales",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_dash",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom reports and dashboards",
+   "what": "Pro lets you build your own reports and dashboards instead of living with the defaults.",
+   "first_step": "In Reporting, then Dashboards, start from a template and keep the three or four numbers you run the business on. Share it with the team for Monday mornings.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "s_p_rec",
+   "hub": "sales",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_s_rec",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Call recording and transcription",
+   "what": "Pro records and transcribes calls (750 hours a month) so you can coach from real calls.",
+   "first_step": "In Settings, then Calling, then Call Setup, open Call Configurations and turn on call recording. Review two or three calls a week from the transcript.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "s_p_score",
+   "hub": "sales",
+   "tier": "pro",
+   "weight": 1,
+   "question": "q_score",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Lead scoring",
+   "what": "Sales Pro includes lead scoring so reps work the best leads first.",
+   "first_step": "Search for Lead scoring in HubSpot's top search bar, set a simple score and give reps a view sorted by it.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "sv_p_route",
+   "hub": "service",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_sv_route",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Automatic ticket routing",
+   "what": "Pro's help desk assigns new tickets to the right person or team on its own.",
+   "first_step": "In Settings, then Inbox and Help Desk, then Help Desk, add an assignment rule so no ticket sits without an owner.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "sv_p_sla",
+   "hub": "service",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_sv_sla",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Response-time goals (SLAs)",
+   "what": "Pro tracks response and close-time goals on tickets and flags the ones running late.",
+   "first_step": "In Settings, then Inbox and Help Desk, then Help Desk, open SLAs and set a first-response goal and a close-time goal. Watch the late list each morning.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "sv_p_kb",
+   "hub": "service",
+   "tier": "pro",
+   "weight": 3,
+   "question": "q_sv_kb",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Knowledge base and customer portal",
+   "what": "Pro includes a knowledge base of up to 2,000 articles and a customer portal.",
+   "first_step": "Turn your 10 most-asked questions into knowledge base articles so customers can answer them on their own.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "sv_p_survey",
+   "hub": "service",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_sv_survey",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Customer feedback surveys",
+   "what": "Pro sends NPS, satisfaction and effort surveys and tracks the results.",
+   "first_step": "Set up a customer support survey that goes out when a ticket closes.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "sv_p_cs",
+   "hub": "service",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_sv_cs",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Customer success workspace and health scores",
+   "what": "Pro scores account health so your team sees who needs a call before renewal.",
+   "first_step": "In Service, then Customer Success, open the settings, then Health scores, and build a simple score from tickets, recent meetings and calls, and survey results.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "sv_p_agent",
+   "hub": "service",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_ai_agent",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Customer agent (AI)",
+   "what": "HubSpot's customer agent comes with Pro of any Hub. It answers customer questions from your help content using the credits in your plan.",
+   "first_step": "In Service, then Customer Agent, set it up on your chat or help center and point it at your knowledge base. If nothing else uses your credits, Pro's 3,000 a month cover about 60 resolved conversations.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "sv_p_report",
+   "hub": "service",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_dash",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom reports and dashboards",
+   "what": "Pro lets you build your own reports and dashboards instead of living with the defaults.",
+   "first_step": "In Reporting, then Dashboards, start from a template and keep the three or four numbers you run the business on. Share it with the team for Monday mornings.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "c_p_scale",
+   "hub": "content",
+   "tier": "pro",
+   "weight": 3,
+   "question": "q_c_scale",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Room to grow your site",
+   "what": "Pro lifts Starter's 30-page cap to 10,000 pages, adds more blogs, dynamic pages and SEO recommendations.",
+   "first_step": "In Marketing, then SEO, run the recommendations and fix the top five.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "c_p_ab",
+   "hub": "content",
+   "tier": "pro",
+   "weight": 3,
+   "question": "q_ab",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Page A/B testing and smart content",
+   "what": "Pro tests page versions against each other and personalizes pages by visitor.",
+   "first_step": "Pick your highest-traffic landing page and run an A/B test on the headline and button.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "c_p_members",
+   "hub": "content",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_c_members",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Memberships and gated content",
+   "what": "Pro puts pages, blogs and files behind a login so you know exactly who reads them.",
+   "first_step": "Put your best guide or price list behind a member login.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "d_p_quality",
+   "hub": "data",
+   "tier": "pro",
+   "weight": 3,
+   "question": "q_d_quality",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Data quality automation",
+   "what": "Pro cleans up text, numbers and dates on its own inside workflows and lets you merge duplicates in bulk.",
+   "first_step": "Add a Format data action to a workflow that fixes name capitalization and extra spaces, and once a month bulk-merge duplicates from Contacts, then Manage duplicates.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "d_p_code",
+   "hub": "data",
+   "tier": "pro",
+   "weight": 3,
+   "question": "q_d_code",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom code and webhooks in workflows",
+   "what": "Pro lets workflows run custom code and call other systems directly.",
+   "first_step": "Use a custom code or webhook step to send won deals to your accounting or ERP system without a middleman tool.",
+   "effort": "A day or two, easier with help"
+  },
+  {
+   "id": "r_p_quotes",
+   "hub": "revenue",
+   "tier": "pro",
+   "weight": 4,
+   "question": "q_r_quotes",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Quotes, CPQ and e-signature",
+   "what": "Revenue Pro builds quotes from the deal, with pricing rules and e-signature.",
+   "first_step": "Build one quote template and send the next quote from the deal record with e-signature.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "r_p_billing",
+   "hub": "revenue",
+   "tier": "pro",
+   "weight": 2,
+   "question": "q_r_billing",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Billing portal and contracts",
+   "what": "Revenue Pro gives customers a self-serve billing portal and tracks contracts.",
+   "first_step": "In Settings, then Portals, turn on the billing portal so customers can pay invoices and update cards on their own.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "m_e_attr",
+   "hub": "marketing",
+   "tier": "enterprise",
+   "weight": 4,
+   "question": "q_m_attr",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Multi-touch revenue attribution",
+   "what": "Marketing Enterprise shows which channels and campaigns lead to closed revenue.",
+   "first_step": "In Reporting, then Reports, click Create report, choose Attribution and the Revenue data source, and review it with sales each month.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "s_e_forecast",
+   "hub": "sales",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_s_forecast",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Forecasting",
+   "what": "Sales Enterprise rolls forecasts up through teams and managers.",
+   "first_step": "Nest your sales teams under their managers in Settings, then Users and Teams, then Teams, and review the forecast by team in Sales, then Forecast.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "sv_e_sla",
+   "hub": "service",
+   "tier": "enterprise",
+   "weight": 1,
+   "question": "q_sv_sla",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "SLAs from combined ticket properties",
+   "what": "Service Enterprise sets response goals from a combination of ticket properties, like priority and customer tier.",
+   "first_step": "Give your biggest customers' urgent tickets faster goals with an SLA rule that combines two ticket properties.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "c_e_multi",
+   "hub": "content",
+   "tier": "enterprise",
+   "weight": 3,
+   "question": "q_c_multi",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Multisites",
+   "what": "Content Enterprise runs up to 10 root domains from one HubSpot.",
+   "first_step": "Move your other brand or region site into HubSpot so content and contacts stay in one place.",
+   "effort": "A day or two, easier with help"
+  },
+  {
+   "id": "d_e_wh",
+   "hub": "data",
+   "tier": "enterprise",
+   "weight": 3,
+   "question": "q_d_wh",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Snowflake data warehouse sync",
+   "what": "Data Enterprise shares HubSpot data with Snowflake.",
+   "first_step": "Install Snowflake Data Share from the HubSpot Marketplace so finance and HubSpot work from the same numbers.",
+   "effort": "A day or two, easier with help"
+  },
+  {
+   "id": "r_e_appr",
+   "hub": "revenue",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_r_appr",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Advanced quote approvals and rules",
+   "what": "Revenue Enterprise adds advanced, multi-step quote approvals on top of Pro's standard approvals.",
+   "first_step": "Turn on advanced approvals in Settings, then Data Management, then Objects, then Quotes, so big or deep-discount quotes go through a multi-step sign-off, like a manager and then finance.",
+   "effort": "About an hour to start"
+  },
+  {
+   "id": "m_e_obj",
+   "hub": "marketing",
+   "tier": "enterprise",
+   "weight": 3,
+   "question": "q_ent_objects",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom objects",
+   "what": "Enterprise lets you track your own record types, like projects, locations or equipment, right next to contacts and deals.",
+   "first_step": "Pick one thing your team tracks in a spreadsheet today and set it up as a custom object in Data Management, then Data Model, then Edit data model.",
+   "effort": "A day or two, easier with help"
+  },
+  {
+   "id": "m_e_sbx",
+   "hub": "marketing",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_ent_sandbox",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Sandbox",
+   "what": "Enterprise includes a standard sandbox, a copy of your portal for testing changes safely.",
+   "first_step": "In Settings, then Sandboxes, create a standard sandbox and build your next workflow or property change there before it touches live data.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "m_e_prm",
+   "hub": "marketing",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_ent_perm",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Permission sets",
+   "what": "Enterprise lets you control exactly who sees and edits what, by role or team, and Marketing and Content Enterprise can partition assets by team.",
+   "first_step": "In Settings, then Users and Teams, set up permission sets for each role so people see only what they need.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "s_e_obj",
+   "hub": "sales",
+   "tier": "enterprise",
+   "weight": 3,
+   "question": "q_ent_objects",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom objects",
+   "what": "Enterprise lets you track your own record types, like projects, locations or equipment, right next to contacts and deals.",
+   "first_step": "Pick one thing your team tracks in a spreadsheet today and set it up as a custom object in Data Management, then Data Model, then Edit data model.",
+   "effort": "A day or two, easier with help"
+  },
+  {
+   "id": "s_e_sbx",
+   "hub": "sales",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_ent_sandbox",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Sandbox",
+   "what": "Enterprise includes a standard sandbox, a copy of your portal for testing changes safely.",
+   "first_step": "In Settings, then Sandboxes, create a standard sandbox and build your next workflow or property change there before it touches live data.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "s_e_prm",
+   "hub": "sales",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_ent_perm",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Permission sets",
+   "what": "Enterprise lets you control exactly who sees and edits what, by role or team.",
+   "first_step": "In Settings, then Users and Teams, set up permission sets for each role so people see only what they need.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "sv_e_obj",
+   "hub": "service",
+   "tier": "enterprise",
+   "weight": 3,
+   "question": "q_ent_objects",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom objects",
+   "what": "Enterprise lets you track your own record types, like projects, locations or equipment, right next to contacts and deals.",
+   "first_step": "Pick one thing your team tracks in a spreadsheet today and set it up as a custom object in Data Management, then Data Model, then Edit data model.",
+   "effort": "A day or two, easier with help"
+  },
+  {
+   "id": "sv_e_sbx",
+   "hub": "service",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_ent_sandbox",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Sandbox",
+   "what": "Enterprise includes a standard sandbox, a copy of your portal for testing changes safely.",
+   "first_step": "In Settings, then Sandboxes, create a standard sandbox and build your next workflow or property change there before it touches live data.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "sv_e_prm",
+   "hub": "service",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_ent_perm",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Permission sets",
+   "what": "Enterprise lets you control exactly who sees and edits what, by role or team.",
+   "first_step": "In Settings, then Users and Teams, set up permission sets for each role so people see only what they need.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "c_e_obj",
+   "hub": "content",
+   "tier": "enterprise",
+   "weight": 1,
+   "question": "q_ent_objects",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom objects",
+   "what": "Enterprise lets you track your own record types, like projects, locations or equipment, right next to contacts and deals.",
+   "first_step": "Pick one thing your team tracks in a spreadsheet today and set it up as a custom object in Data Management, then Data Model, then Edit data model.",
+   "effort": "A day or two, easier with help"
+  },
+  {
+   "id": "c_e_prm",
+   "hub": "content",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_ent_perm",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Permission sets",
+   "what": "Enterprise lets you control exactly who sees and edits what, by role or team, and Marketing and Content Enterprise can partition assets by team.",
+   "first_step": "In Settings, then Users and Teams, set up permission sets for each role so people see only what they need.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "d_e_obj",
+   "hub": "data",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_ent_objects",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom objects",
+   "what": "Enterprise lets you track your own record types, like projects, locations or equipment, right next to contacts and deals.",
+   "first_step": "Pick one thing your team tracks in a spreadsheet today and set it up as a custom object in Data Management, then Data Model, then Edit data model.",
+   "effort": "A day or two, easier with help"
+  },
+  {
+   "id": "d_e_sbx",
+   "hub": "data",
+   "tier": "enterprise",
+   "weight": 2,
+   "question": "q_ent_sandbox",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Sandbox",
+   "what": "Enterprise includes a standard sandbox, a copy of your portal for testing changes safely.",
+   "first_step": "In Settings, then Sandboxes, create a standard sandbox and build your next workflow or property change there before it touches live data.",
+   "effort": "Half a day to set up"
+  },
+  {
+   "id": "r_e_obj",
+   "hub": "revenue",
+   "tier": "enterprise",
+   "weight": 1,
+   "question": "q_ent_objects",
+   "used": [
+    "yes"
+   ],
+   "unused": [
+    "no"
+   ],
+   "name": "Custom objects",
+   "what": "Enterprise lets you track your own record types, like projects, locations or equipment, right next to contacts and deals.",
+   "first_step": "Pick one thing your team tracks in a spreadsheet today and set it up as a custom object in Data Management, then Data Model, then Edit data model.",
+   "effort": "A day or two, easier with help"
+  }
+ ],
+ "seats": {
+  "question": "q_seats_idle",
+  "values": {
+   "none": 0,
+   "one": 1,
+   "two_three": 2,
+   "four_six": 4,
+   "seven_plus": 7,
+   "unsure": null
+  },
+  "what": "HubSpot bills every paid seat whether anyone logs in or not, and seat counts can only go down at renewal.",
+  "what_base": "Your Hubs price seats into a base fee, so idle seats cost extra only if you bought more than your plan includes. Worth a look before renewal.",
+  "first_step": "In Settings, then Users and Teams, export all users and check the Last login date. Give idle seats to people who will use them, like a manager or a new hire. Switch the rest to View-Only, then remove or swap unassigned seats before your renewal date.",
+  "effort": "About an hour to start",
+  "source": "https://knowledge.hubspot.com/account-management/manage-seats"
+ },
+ "marketing_contacts": {
+  "over_question": "q_mc_over",
+  "stale_question": "q_mc_stale",
+  "bands": {
+   "lt1k": 0,
+   "1k_5k": 1000,
+   "5k_20k": 5000,
+   "20k_50k": 20000,
+   "50k_plus": 50000
+  },
+  "tiers": {
+   "starter": {
+    "block_size": 1000,
+    "block_price": 50,
+    "source": "Marketing Hub Starter calculator: 1,000 more contacts from $50 a month"
+   },
+   "pro": {
+    "block_size": 5000,
+    "block_price": 225,
+    "source": "Marketing Hub Pro calculator: 5,000 more contacts $250 a month, 10% off on annual billing"
+   },
+   "enterprise": {
+    "block_size": 10000,
+    "block_price": 100,
+    "source": "Marketing Hub Enterprise calculator: 10,000 more contacts from $100 a month"
+   }
+  },
+  "what": "HubSpot bills by marketing contacts, the ones you can send marketing email to. A marketing contact you never email still counts toward your tier.",
+  "source": "https://knowledge.hubspot.com/records/set-contacts-as-marketing",
+  "first_step": "Send one re-engagement email to marketing contacts you haven't emailed in six months. Then in Account and Billing, then Marketing Contacts, use Clean up contacts to set the ones who don't open to non-marketing, so your contact tier fits at renewal.",
+  "effort": "About an hour to start"
+ },
+ "score_bands": [
+  {
+   "min": 70,
+   "label": "Getting your money's worth",
+   "line": "Most of what you pay for is working. Check the short list below."
+  },
+  {
+   "min": 40,
+   "label": "Some room to grow",
+   "line": "A few paid features are sitting idle. Switching on the top one or two usually pays for the time."
+  },
+  {
+   "min": 0,
+   "label": "Lots of room to get more from your plan",
+   "line": "Much of what you pay for isn't switched on yet. That's fixable, and it's the best case for a short setup project before renewal."
+  }
+ ]
+}

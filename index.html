@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubSpot Unused Spend Checker</title>
+<meta name="description" content="Answer a few one-tap questions about your HubSpot plan and see which paid features your team is not using yet, with rough list-price dollars and the first steps to switch them on.">
+<link rel="icon" href="gum-logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://rogergum.github.io/unused-spend-checker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HubSpot Unused Spend Checker">
+<meta property="og:description" content="Answer a few one-tap questions about your HubSpot plan and see which paid features your team is not using yet, with rough list-price dollars and the first steps to switch them on.">
+<meta property="og:url" content="https://rogergum.github.io/unused-spend-checker/">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, plain and direct, Ginger Up brand
+   IDEA the customer's own HubSpot invoice, itemized, with each line stamped in use or idle
+   PICTURE a paper bill that fills in as you answer; idle lines show their yearly dollars, the total sits at the foot
+   COLOUR brand dark ground #0E1115, card #15181E, ginger #F5A447 for idle money and the call to action, navy glow, paper #F7F4EE for the bill
+   TYPE Syne for headings, numbers and buttons, Inter for reading
+   LAYOUT laptop: question card left, live bill right, same height. Phone: question card, slim sticky idle meter, bill under it */
+:root{color-scheme:dark;--bg:#0E1115;--card:#15181E;--muted:#1C2028;--line:#272C35;--ink:#F8FAFC;--soft:#A3AEBE;--ginger:#F5A447;--gl:#FBB76A;--gd:#EC6D13;--navy:#2B5B82;--paper:#F7F4EE;--pink:#1A1C22;--pk:#1B1F27;--pi:#1d2129;--pinkline:#E4DED3;--pinkink:#1D2026;--pinksoft:#5E6470;--ok:#7FC8A9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:-20% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(closest-side,rgba(43,91,130,.35),transparent);pointer-events:none;z-index:0}
+h1,h2,h3,.num,button,.brand{font-family:Syne,Inter,sans-serif}
+a{color:var(--ginger)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px max(16px,4vw) 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.brand img{height:40px;width:auto}
+.partner{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.partner::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ginger)}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:6px 0 8px;text-wrap:balance;font-weight:800}
+.pnote{margin:0 0 8px;font-size:13px;color:var(--soft);border-left:2px solid #F5A447;padding-left:8px}
+.lede{color:var(--soft);margin:0 0 22px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:stretch}
+.panel{background:linear-gradient(180deg,#171B22,#13161C);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.bar{flex:1;height:6px;background:var(--muted);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ginger),var(--gd));width:0;transition:width .35s ease}
+.qhub{margin-top:22px;font-size:14px;color:var(--ginger);font-weight:600}
+.qtext{font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.01em;margin:6px 0 8px;font-weight:700;text-wrap:balance}
+.qhelp{color:var(--soft);margin:0 0 18px;font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;width:100%;text-align:left;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--muted);color:var(--ink);font:500 16px/1.3 Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#3a4150}
+.opt:focus-visible,.seg button:focus-visible,.btn:focus-visible,.step button:focus-visible,.link:focus-visible{outline:3px solid var(--ginger);outline-offset:2px}
+.opt.on{border-color:var(--ginger);background:rgba(245,164,71,.12)}
+.opt .tick{width:22px;height:22px;border-radius:6px;border:2px solid #4a5262;flex:none}
+.opt.on .tick{background:var(--ginger);border-color:var(--ginger);box-shadow:inset 0 0 0 3px var(--muted)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow b{font-weight:600}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--muted);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--ginger);border-color:var(--ginger);color:#1a1206}
+.step{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--muted);color:var(--ink);font-size:20px;cursor:pointer}
+.step input{width:72px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Inter,sans-serif;text-align:center}
+.fb{min-height:48px;margin-top:14px;font-size:15px;color:var(--soft)}
+.fb:empty{min-height:0;margin:0}
+.fb b{color:var(--ginger);font-weight:600}
+.fb.good b{color:var(--ok)}
+.nav{margin-top:auto;padding-top:14px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.btn{min-height:48px;padding:12px 20px;border-radius:12px;border:0;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.main{background:linear-gradient(90deg,var(--ginger),var(--gd));color:#1a1206}
+.btn.main:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.link{background:none;border:0;color:var(--soft);font:500 15px Inter,sans-serif;cursor:pointer;padding:10px 4px;min-height:44px}
+/* the bill */
+.bill{background:var(--paper);color:var(--pinkink);border-radius:6px;padding:22px 22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45);position:sticky;top:16px;align-self:start;display:flex;flex-direction:column}
+.bill::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle 7px at 9px 0,var(--paper) 98%,transparent) 0 0/18px 8px repeat-x}
+.bill h2{font-size:20px;margin:0;letter-spacing:-.01em}
+.bill .sub{font-size:13px;color:var(--pinksoft);margin:2px 0 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lines{list-style:none;margin:0;padding:0;max-height:calc(100vh - 210px);min-height:120px;overflow:auto}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;border-top:1px dashed var(--pinkline);font-size:14px;align-items:baseline}
+.lines .h{grid-column:1/-1;font-family:Syne,sans-serif;font-weight:700;font-size:13px;color:var(--pinksoft);border-top:1px solid #cfc7b8;padding-top:10px}
+.lines .nm{display:flex;gap:8px;align-items:baseline}
+.st{font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.st.used{background:#DDEFE6;color:#1D5B43}
+.st.unused{background:#FDE3C4;color:#8A3D05}
+.st.unsure{background:#E7E9EE;color:#3F4552}
+.st.wait{background:transparent;color:#8b8f98;border:1px dashed #b9b2a5}
+.amt{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:600}
+.lines li.unused .amt{color:#B5520B}
+.lines li.used .amt{color:#1D5B43;font-weight:500}
+.empty{color:var(--pinksoft);font-size:14px;padding:16px 0}
+.foot{border-top:2px solid var(--pinkink);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.foot span{font-size:14px;font-weight:600}
+.foot .num{font-size:clamp(26px,3vw,34px);font-weight:800;color:#B5520B;white-space:nowrap}
+.meter{display:none}
+/* result */
+.res{display:none}
+.res.on{display:block}
+.quiz.off{display:none}
+.scorebox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.dial{width:132px;height:132px;position:relative}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .num{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:800}
+.big{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:800;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.big em{font-style:normal;color:var(--ginger)}
+.res h3{font-size:18px;margin:26px 0 10px}
+.fix{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fix li{background:var(--muted);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fix .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600}
+.fix .t .num{color:var(--ginger);white-space:nowrap;font-size:17px}
+.fix p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.fix .how{color:var(--ink)}
+.fix .eff{font-size:13px;color:var(--soft);margin-top:6px}
+.cta{margin-top:22px;padding:20px;border-radius:16px;background:radial-gradient(120% 140% at 0 0,rgba(245,164,71,.16),transparent 60%),var(--card);border:1px solid #3a3226;display:grid;gap:12px}
+.cta p{margin:0;color:var(--soft)}
+.cta .row{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+details{margin-top:14px;color:var(--soft);font-size:14px}
+details summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+.toast.on{opacity:1}
+@media(max-width:860px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .bill{position:relative;top:0}
+ .meter{display:flex;position:sticky;top:0;z-index:4;margin:0 calc(-1*max(16px,4vw)) 12px;padding:10px max(16px,4vw);background:rgba(14,17,21,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);justify-content:space-between;align-items:baseline;font-size:14px;color:var(--soft)}
+ .meter .num{color:var(--ginger);font-size:20px;font-weight:800}
+ .lines{max-height:none}
+}
+@media(max-width:480px){.scorebox{grid-template-columns:minmax(0,1fr)}.dial{width:112px;height:112px}.bill{padding:18px 16px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <a class="brand" href="https://www.gingerupmarketing.com"><img src="gum-logo.svg" alt="Ginger Up logo">Ginger Up</a>
+  <span class="partner">HubSpot Solutions Partner</span>
+ </header>
+ <h1>What are you paying HubSpot for and not using?</h1>
+ <p class="lede">One-tap questions, a few minutes, fewer if you have one Hub. You get a score, the paid features sitting idle with rough yearly dollars, and what to switch on first. No email needed.</p>
+ <div class="meter" id="meter"><span>Idle so far</span><span><span class="num" id="mIdle">$0</span> a year</span></div>
+ <div class="grid">
+  <section class="panel quiz" id="quiz" aria-live="polite">
+   <div class="prog"><span id="pTxt">Question 1</span><div class="bar"><i id="pBar"></i></div></div>
+   <div class="qhub" id="qHub"></div>
+   <h2 class="qtext" id="qText"></h2>
+   <p class="qhelp" id="qHelp"></p>
+   <div id="qBody"></div>
+   <div class="fb" id="fb"></div>
+   <div class="nav"><button class="link" id="back" type="button">Back</button><button class="btn main" id="next" type="button">Next</button></div>
+  </section>
+  <section class="panel res" id="res" aria-live="polite"></section>
+  <aside class="bill" id="bill" aria-label="Your HubSpot bill, itemized">
+   <h2>Your HubSpot bill, itemized</h2>
+   <div class="sub"><span id="bTiers">Pick your Hubs to start</span><span>Full list price, per year</span></div>
+   <ul class="lines" id="lines"><li class="empty">Each paid feature shows up here as you answer, marked in use or idle.</li></ul>
+   <div class="foot"><span>Paid for, not used</span><span class="num" id="bIdle">$0</span></div>
+  </aside>
+ </div>
+ <p class="note" id="srcNote"></p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="checker-engine.js"></script>
+<script>
+{
+const E = window.CheckerEngine;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const TIERS = [['starter','Starter'],['pro','Pro'],['enterprise','Enterprise']];
+let D = null, A = { hubs: [], tiers: {}, seats: {} }, i = 0, timer = null;
+const params = new URLSearchParams(location.search);
+const rep = (params.get('rep') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+
+function qs() { return E.visibleQuestions(D, A); }
+function seatKeys() {
+  const ks = [];
+  A.hubs.forEach(k => { const t = A.tiers[k] && D.hubs[k].tiers[A.tiers[k]]; if (t && t.seat_key && !ks.includes(t.seat_key)) ks.push(t.seat_key); });
+  ks.forEach(sk => { if (!A.seats[sk]) A.seats[sk] = D.seat_defaults[sk]; });
+  return ks;
+}
+function cur() { return qs()[i]; }
+
+function answered(q) {
+  if (q.type === 'hubs') return A.hubs.length > 0;
+  if (q.type === 'tiers') return A.hubs.length > 0 && A.hubs.every(h => A.tiers[h]);
+  return A[q.id] != null;
+}
+
+function render() {
+  const list = qs(); if (i > list.length - 1) i = list.length - 1; const q = list[i];
+  $('pTxt').textContent = 'Question ' + (i + 1) + (A.hubs.length && A.hubs.every(h => A.tiers[h]) ? ' of ' + list.length : '');
+  $('pBar').style.width = (100 * i / list.length) + '%';
+  $('qHub').textContent = q.section || '';
+  $('qText').textContent = q.text;
+  $('qHelp').textContent = q.help || '';
+  $('fb').textContent = ''; $('fb').className = 'fb';
+  $('back').style.visibility = i ? 'visible' : 'hidden';
+  let h = '';
+  if (q.type === 'hubs') {
+    const bun = D.bundle ? '<button type="button" class="opt' + (A.bundle ? ' on' : '') + '" data-bundle="1" aria-pressed="' + !!A.bundle + '"><span>' + esc(D.bundle.name) + '<br><small style="color:var(--soft)">' + esc(D.bundle.blurb) + '</small></span><span class="tick"></span></button>' : '';
+    h = '<div class="opts">' + bun + Object.keys(D.hubs).map(k => '<button type="button" class="opt' + (A.hubs.includes(k) ? ' on' : '') + '" data-hub="' + k + '" aria-pressed="' + A.hubs.includes(k) + '"><span>' + esc(D.hubs[k].name) + '<br><small style="color:var(--soft)">' + esc(D.hubs[k].blurb) + '</small></span><span class="tick"></span></button>').join('') + '</div>';
+  } else if (q.type === 'tiers') {
+    h = A.bundle ? '<div class="trow"><b>' + esc(D.bundle.name) + '</b><div class="seg" role="group" aria-label="' + esc(D.bundle.name) + ' tier">' + TIERS.map(([v, l]) => '<button type="button" data-tb="' + v + '" class="' + (A.bundle_tier === v ? 'on' : '') + '" aria-pressed="' + (A.bundle_tier === v) + '">' + l + '</button>').join('') + '</div></div>' : A.hubs.map(k => {
+      const hub = D.hubs[k];
+      const avail = TIERS.filter(t => hub.tiers[t[0]]);
+      return '<div class="trow"><b>' + esc(hub.name) + '</b><div class="seg" role="group" aria-label="' + esc(hub.name) + ' tier">' + avail.map(([v, l]) => '<button type="button" data-th="' + k + '" data-tv="' + v + '" class="' + (A.tiers[k] === v ? 'on' : '') + '" aria-pressed="' + (A.tiers[k] === v) + '">' + l + '</button>').join('') + '</div></div>';
+    }).join('');
+    const keys = seatKeys();
+    if (keys.length) h += '<div class="trow">' + keys.map(sk => '<div class="step"><span style="flex:1">' + esc(D.seat_labels[sk]) + '</span><button type="button" data-sd="' + sk + '" data-d="-1" aria-label="Fewer">-</button><input id="seat-' + sk + '" inputmode="numeric" value="' + A.seats[sk] + '" aria-label="' + esc(D.seat_labels[sk]) + '"><button type="button" data-sd="' + sk + '" data-d="1" aria-label="More">+</button></div>').join('') + '</div>';
+  } else {
+    h = '<div class="opts">' + q.options.map(o => '<button type="button" class="opt' + (A[q.id] === o.v ? ' on' : '') + '" data-v="' + esc(o.v) + '"><span>' + esc(o.label) + '</span></button>').join('') + '</div>';
+  }
+  $('qBody').innerHTML = h;
+  $('next').disabled = !answered(q);
+  $('next').textContent = i === list.length - 1 ? 'See my results' : 'Next';
+  drawBill();
+}
+
+function feedback(q, v, before, after) {
+  const fb = $('fb'), d = after - before;
+  if (q.type !== 'single') return;
+  if (v === 'unsure') { fb.innerHTML = '<b>Fine.</b> It goes on the Worth checking list, not in the dollars.'; fb.className = 'fb'; return; }
+  if (d > 0) { fb.innerHTML = '<b>Logged as idle:</b> about ' + usd(d) + ' a year.'; fb.className = 'fb'; return; }
+  if (v === 'yes' || v === 'none') { fb.innerHTML = '<b>In use.</b> That part of your bill is working.'; fb.className = 'fb good'; return; }
+  fb.innerHTML = '<b>Noted.</b>'; fb.className = 'fb';
+}
+function idleNow() { const r = E.score(D, Object.assign({}, A, { tiers: pick(A.tiers, A.hubs) })); return r.idle_total + r.trim_total; }
+
+function drawBill() {
+  const tiers = Object.keys(A.tiers).filter(h => A.hubs.includes(h));
+  $('bTiers').textContent = A.bundle && A.bundle_tier ? D.bundle.name + ' ' + TIERS.find(t => t[0] === A.bundle_tier)[1] : tiers.length ? tiers.map(h => D.hubs[h].short + ' ' + TIERS.find(t => t[0] === A.tiers[h])[1]).join(' + ') : 'Pick your Hubs to start';
+  if (!tiers.length) { $('lines').innerHTML = '<li class="empty">Each paid feature shows up here as you answer, marked in use or idle.</li>'; setIdle(0); return; }
+  const r = E.score(D, Object.assign({}, A, { tiers: pick(A.tiers, A.hubs) }));
+  let h = '', last = '';
+  r.lines.forEach(l => {
+    const grp = l.hub_name + ' ' + TIERS.find(t => t[0] === l.tier)[1];
+    if (grp !== last) { h += '<li class="h">' + esc(grp) + '</li>'; last = grp; }
+    const st = l.status === 'unanswered' ? '<span class="st wait">to answer</span>' : '<span class="st ' + l.status + '">' + ({used:'in use',unused:'idle',unsure:'not sure'}[l.status]) + '</span>';
+    h += '<li class="' + l.status + '"><span class="nm">' + esc(l.name) + ' ' + st + '</span><span class="amt">' + usd(l.yearly) + '</span></li>';
+  });
+  r.extras.forEach(l => {
+    h += '<li class="h">' + esc(l.hub_name) + '</li><li class="' + l.status + '"><span class="nm">' + esc(l.name) + ' <span class="st ' + l.status + '">' + (l.status === 'unused' ? 'idle' : 'not sure') + '</span></span><span class="amt">' + (l.yearly ? usd(l.yearly) : '') + '</span></li>';
+  });
+  $('lines').innerHTML = h;
+  setIdle(r.idle_total + r.trim_total);
+  return r;
+}
+function pick(o, keys) { const x = {}; keys.forEach(k => { if (o[k]) x[k] = o[k]; }); return x; }
+function setIdle(n) { $('bIdle').textContent = usd(n); $('mIdle').textContent = usd(n); }
+
+function go(d) {
+  clearTimeout(timer);
+  const list = qs();
+  if (d > 0 && i === list.length - 1) return showResult();
+  i = Math.max(0, Math.min(list.length - 1, i + d));
+  render();
+  if (window.matchMedia('(max-width:860px)').matches) $('quiz').scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+$('qBody').addEventListener('click', e => {
+  const q = cur(), b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.bundle) {
+    A.bundle = !A.bundle; A.bundle_tier = null; A.tiers = {}; A.seats = {};
+    A.hubs = A.bundle ? Object.keys(D.hubs) : [];
+    render(); return;
+  }
+  if (b.dataset.tb) {
+    const v = b.dataset.tb; A.bundle_tier = v; A.tiers = {};
+    A.hubs = Object.keys(D.hubs).filter(k => D.hubs[k].tiers[v]);
+    A.hubs.forEach(k => { A.tiers[k] = v; });
+    if (v !== 'starter') Object.keys(D.bundle.included_seats).forEach(sk => { if (!A.seats[sk] || A.seats[sk] === D.seat_defaults[sk]) A.seats[sk] = D.bundle.included_seats[sk]; });
+    render(); return;
+  }
+  if (b.dataset.hub) {
+    const k = b.dataset.hub;
+    if (A.bundle) { A.bundle = false; A.bundle_tier = null; A.hubs = []; A.tiers = {}; }
+    A.hubs = A.hubs.includes(k) ? A.hubs.filter(x => x !== k) : A.hubs.concat(k);
+    if (!A.hubs.includes(k)) delete A.tiers[k];
+    render(); return;
+  }
+  if (b.dataset.th) { A.tiers[b.dataset.th] = b.dataset.tv; render(); return; }
+  if (b.dataset.sd) {
+    const k = b.dataset.sd; A.seats[k] = Math.max(1, Math.min(2000, (Number(A.seats[k]) || 1) + Number(b.dataset.d)));
+    $('seat-' + k).value = A.seats[k]; drawBill(); return;
+  }
+  if (b.dataset.v != null) {
+    const before = (() => { const keep = A[q.id]; delete A[q.id]; const n = idleNow(); if (keep != null) A[q.id] = keep; return n; })();
+    A[q.id] = b.dataset.v;
+    $('qBody').querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === b));
+    $('next').disabled = false;
+    feedback(q, b.dataset.v, before, idleNow()); drawBill();
+    timer = setTimeout(() => go(1), 1100);
+  }
+});
+$('qBody').addEventListener('input', e => {
+  if (e.target.id && e.target.id.startsWith('seat-')) {
+    const k = e.target.id.slice(5), n = parseInt(e.target.value, 10);
+    if (n > 0) { A.seats[k] = Math.min(n, 2000); drawBill(); }
+  }
+});
+$('next').addEventListener('click', () => go(1));
+$('back').addEventListener('click', () => go(-1));
+
+function bookUrl() {
+  const u = new URL(D.meta.booking_url);
+  u.searchParams.set('utm_source', rep ? 'hubspot-rep' : 'unused-spend-checker');
+  u.searchParams.set('utm_medium', 'tool');
+  u.searchParams.set('utm_campaign', 'unused-spend-checker');
+  if (rep) u.searchParams.set('utm_content', rep);
+  return u.toString();
+}
+
+function summaryText(r) {
+  const tiers = A.bundle && A.bundle_tier ? D.bundle.name + ' ' + TIERS.find(t => t[0] === A.bundle_tier)[1] : A.hubs.map(h => D.hubs[h].name + ' ' + TIERS.find(t => t[0] === A.tiers[h])[1]).join(', ');
+  let t = 'HubSpot Unused Spend Checker results\nPlan: ' + tiers + '\n';
+  if (r.score != null) t += 'Use score: ' + r.score + ' out of 100\n';
+  t += 'Paid features not in use: about ' + usd(r.idle_total) + ' a year at full list price\n';
+  if (r.trim_total) t += 'Also worth a look before renewal, ' + trimWords(r) + ': about ' + usd(r.trim_total) + ' a year\n';
+  if (r.idle.length) t += '\nIdle features:\n' + r.idle.map(l => '- ' + l.name + ' (' + l.hub_name + '): ' + usd(l.yearly) + ' a year').join('\n') + '\n';
+  if (r.trims.length) t += '\nSeats and contacts:\n' + r.trims.map(l => '- ' + l.name + ': ' + usd(l.yearly) + ' a year').join('\n') + '\n';
+  t += '\n' + D.meta.price_note + '\n';
+  if (r.unsure.length) t += '\nWorth checking:\n' + r.unsure.map(l => '- ' + l.name).join('\n') + '\n';
+  return t;
+}
+
+function trimWords(r) {
+  const s = r.trims.some(l => l.id === 'idle_seats'), c = r.trims.some(l => l.id === 'stale_contacts');
+  return s && c ? 'seats and contacts' : s ? 'seats nobody uses' : 'marketing contacts you don\'t email';
+}
+function showResult() {
+  const r = E.score(D, Object.assign({}, A, { tiers: pick(A.tiers, A.hubs) }));
+  $('pBar').style.width = '100%';
+  $('quiz').classList.add('off');
+  const C = 2 * Math.PI * 54, s = r.score == null ? 0 : r.score;
+  const band = r.band || { label: 'Not enough answers to score', line: '' };
+  const top = r.idle.slice(0, 3);
+  let h = '<div class="scorebox"><div class="dial" role="img" aria-label="Use score ' + s + ' out of 100"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#272C35" stroke-width="12"/><circle cx="60" cy="60" r="54" fill="none" stroke="#F5A447" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * s / 100) + ' ' + C + '"/></svg><span class="num">' + (r.score == null ? '-' : s) + '</span></div>';
+  h += '<div><p class="big">' + (r.idle_total > 0 ? 'About <em>' + usd(r.idle_total) + ' a year</em> of HubSpot features you pay for and haven\'t switched on.' : 'You use the features you pay for.') + (r.trim_total > 0 ? '</p><p style="margin:0 0 6px">Plus about ' + usd(r.trim_total) + ' a year in ' + trimWords(r) + ', worth a look before renewal.' : '') + '</p><p class="pnote">' + esc(D.meta.price_note) + '</p><p style="margin:0;color:var(--soft)">' + esc(band.label) + '. ' + esc(band.line) + '</p></div></div>';
+  if (top.length) {
+    h += '<h3>Switch these on first</h3><ul class="fix">' + top.map(l => '<li><div class="t"><span>' + esc(l.name) + ' <small style="color:var(--soft)">' + esc(l.hub_name) + '</small></span><span class="num">' + usd(l.yearly) + '/yr</span></div><p>' + esc(l.what) + '</p><p class="how">' + esc(l.first_step) + '</p><div class="eff">' + esc(l.effort || '') + '</div></li>').join('') + '</ul>';
+  }
+  const rest = r.idle.slice(3);
+  if (rest.length) h += '<details><summary>' + rest.length + ' more idle ' + (rest.length === 1 ? 'feature' : 'features') + '</summary><ul class="fix">' + rest.map(l => '<li><div class="t"><span>' + esc(l.name) + ' <small style="color:var(--soft)">' + esc(l.hub_name) + '</small></span><span class="num">' + usd(l.yearly) + '/yr</span></div><p>' + esc(l.first_step) + '</p></li>').join('') + '</ul></details>';
+  if (r.trims.length) h += '<h3>' + ({'seats and contacts':'Seats and contacts','seats nobody uses':'Seats','marketing contacts you don\'t email':'Marketing contacts'}[trimWords(r)]) + ' to review before renewal</h3><ul class="fix">' + r.trims.map(l => '<li><div class="t"><span>' + esc(l.name) + '</span><span class="num">' + usd(l.yearly) + '/yr</span></div><p>' + esc(l.what) + '</p><p class="how">' + esc(l.first_step) + '</p></li>').join('') + '</ul>';
+  if (r.unsure.length) h += '<details><summary>Worth checking (' + r.unsure.length + ')</summary><ul class="fix">' + r.unsure.map(l => '<li><div class="t"><span>' + esc(l.name) + '</span></div><p>' + esc(l.first_step) + '</p></li>').join('') + '</ul></details>';
+  h += '<div class="cta"><b style="font-family:Syne,sans-serif;font-size:19px">' + esc(D.meta.cta_title) + '</b><p>' + esc(D.meta.cta_line) + '</p><div class="row"><a class="btn main" href="' + esc(bookUrl()) + '" target="_blank" rel="noopener">Book a call with Roger</a><button class="btn ghost" type="button" id="copy">Copy my results</button></div><p style="font-size:13px">Or email roger@gingerupmarketing.com</p></div>';
+  h += '<div class="nav"><button class="link" type="button" id="again">Start over</button><button class="link" type="button" id="edit">Change an answer</button></div>';
+  h += '<details><summary>How this is figured</summary><p>' + D.meta.method.map(esc).join('</p><p>') + '</p></details>';
+  $('res').innerHTML = h; $('res').classList.add('on');
+  $('copy').addEventListener('click', () => {
+    navigator.clipboard.writeText(summaryText(r)).then(() => toast('Copied. Paste it in an email or a message.'), () => toast('Copy did not work in this browser.'));
+  });
+  $('again').addEventListener('click', () => { A = { hubs: [], tiers: {}, seats: {}, bundle: false }; i = 0; back(); });
+  $('edit').addEventListener('click', () => { i = 0; back(); });
+  drawBill();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function back() { $('res').classList.remove('on'); $('quiz').classList.remove('off'); render(); }
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
+
+fetch('checker-data.json').then(r => r.json()).then(d => {
+  D = d;
+  $('srcNote').textContent = D.meta.footnote;
+  render();
+}).catch(() => { $('qText').textContent = 'The checker did not load. Refresh the page to try again.'; });
+}
+</script>
+</body>
+</html>
